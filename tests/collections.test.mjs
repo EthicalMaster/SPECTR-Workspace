@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {initialState,validState} from '../src/state.mjs';
+import {migrateState} from '../src/migrations.mjs';
+import {enabledModules,moduleOrder,homeModules} from '../public/modules.js';
+const record={id:'one',title:'My creation',description:'Real record',url:'https://example.com',repository:'',cover:'',tags:'Python',links:'',status:'ongoing'};
+test('additive migration preserves legacy workbenches and is idempotent',()=>{const old=initialState();old.projects.push({id:'old',title:'Old',notes:'Keep me',tasks:[]});delete old.creations;const next=migrateState(old);assert.deepEqual(next.projects,old.projects);assert.deepEqual(next.creations,[]);assert.deepEqual(migrateState(next),next);assert.ok(validState(next));assert.throws(()=>migrateState({...old,workspaceSchema:99}));});
+test('collection validation rejects unsafe links, invalid types and duplicate IDs',()=>{const s=migrateState(initialState());for(const key of ['creations','games','serviceLinks'])s[key].push({...record});assert.ok(validState(s));for(const invalid of [{url:'javascript:alert(1)'},{cover:'data:image/svg+xml;base64,AAAA'},{repository:'file:///C:/a.exe'},{links:'https://ok.example\njavascript:alert(1)'},{description:42},{title:''}]){s.creations=[{...record,...invalid}];assert.equal(validState(s),false);}s.creations=[record,record];assert.equal(validState(s),false);});
+test('module ordering is stable and required modules cannot be hidden',()=>{const p={moduleOrder:['games','unknown','games'],disabledModules:['assistant','projects'],hiddenWidgets:['games']};assert.equal(moduleOrder(p)[0].id,'games');assert.equal(moduleOrder(p).length,11);assert.ok(enabledModules(p).some(m=>m.id==='assistant'));assert.ok(!enabledModules(p).some(m=>m.id==='projects'));assert.ok(!homeModules(p).some(m=>m.id==='games'));});

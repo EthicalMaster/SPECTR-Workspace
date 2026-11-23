@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';
+const payload=JSON.parse(fs.readFileSync(0,'utf8'));for(const f of payload.files||[]){fs.mkdirSync(path.dirname('/work/'+f.path),{recursive:true});fs.writeFileSync('/work/'+f.path,f.content);}
+let stdout='',error=null;const log=(...s)=>{stdout=(stdout+s.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')+'\n').slice(0,12000);};
+try{const {createRequire}=await import('node:module');const require=createRequire('/work/sandbox.cjs');const fn=new vm.Script('(async function(require, console, input){'+payload.code+'\n})',{filename:'sandbox.cjs'}).runInThisContext();await fn(require,{log,error:log,warn:log,info:log},payload.stdin||'');}catch(e){error=String(e).slice(0,2000);}
+const artifacts=[];let total=0;
+function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isSymbolicLink())continue;if(e.isDirectory()){walk(p);continue;}const st=fs.lstatSync(p);if(!st.isFile()||st.size>100000||artifacts.length>=20||total+st.size>500000)continue;const data=fs.readFileSync(p),rel=path.relative('/work',p);if((payload.files||[]).some(f=>f.path===rel&&Buffer.from(f.content).equals(data)))continue;total+=data.length;artifacts.push({path:rel,base64:data.toString('base64')});}}
+walk('/work');process.stdout.write('\nSPECTR_SANDBOX_RESULT='+JSON.stringify({stdout,error,artifacts}));

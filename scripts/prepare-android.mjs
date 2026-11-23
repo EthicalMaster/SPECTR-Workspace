@@ -1,0 +1,6 @@
+import {mkdir,copyFile,writeFile} from 'node:fs/promises';
+const dir=new URL('../android/app/src/main/assets/',import.meta.url);await mkdir(dir,{recursive:true});
+const files=['mind-rooms.js','mind-rooms.css','uno-engine.js','uno-game.js','uno-game.css','card-table-extras.js','blackout-engine.js','blackout.js','duel-engine.js','stickman-duel.js','play-lab.css','game-backup.js','games-hub.js','games-hub.css'];
+for(const f of files)await copyFile(new URL('../public/'+f,import.meta.url),new URL(f,dir));
+await writeFile(new URL('index.html',dir),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPECTR Games</title><link rel="stylesheet" href="games-hub.css"><link rel="stylesheet" href="play-lab.css"><style>body{margin:0;background:#171717;color:#eee;font:16px system-ui}#host{max-width:1200px;margin:auto;padding:12px}button{font:inherit;cursor:pointer}p{line-height:1.7}</style></head><body><div id="host"></div><script type="module">import {mountGamesHub} from './games-hub.js';mountGamesHub(document.querySelector('#host'),{offline:true});</script></body></html>`);
+console.log('Prepared three offline games and original clue rooms. No credentials or workspace data copied.');

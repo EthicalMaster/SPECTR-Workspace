@@ -1,0 +1,11 @@
+#workspace-wait{position:fixed;z-index:95;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.65rem;padding:.55rem .95rem;border:1px solid #62646b;border-radius:16px;background:#202126;color:#eee;font:500 .85rem/1.4 system-ui;pointer-events:none;box-shadow:0 4px 20px #0005}
+#workspace-wait[hidden]{display:none}
+#workspace-wait i{width:1rem;height:1rem;display:inline-block;box-sizing:border-box;border:2px solid #83858a;border-top-color:#fafafa;border-radius:50%;animation:wait-turn .9s linear infinite}
+#workspace-wait[data-kind=document] i{border-radius:2px;border:1px solid currentColor;background:repeating-linear-gradient(to bottom,transparent 0 3px,#d8d8de 3px 4px);background-size:60% 100%;background-repeat:no-repeat;background-position:center;animation:wait-lines 1.3s ease-in-out infinite alternate}
+#workspace-wait[data-kind=terminal] i{border:0;border-left:2px solid currentColor;border-bottom:2px solid currentColor;border-radius:0;width:.8rem;height:.65rem;animation:wait-blink .8s steps(2,end) infinite}
+#workspace-wait[data-kind=voice] i,#workspace-wait[data-kind=conversation] i{border:0;border-radius:2px;background:currentColor;width:3px;margin:0 6px;box-shadow:-5px 2px #aaa,5px -2px #aaa;animation:wait-wave .65s ease-in-out infinite alternate}
+#workspace-wait[data-kind=save] i{border:0;width:.9rem;height:3px;background:currentColor;animation:wait-wave .85s ease-in-out infinite alternate}
+.sandbox-plot{display:block;max-width:100%;height:auto;margin:.6rem 0;background:white}
+@keyframes wait-turn{to{transform:rotate(360deg)}}@keyframes wait-blink{50%{opacity:.35}}@keyframes wait-wave{to{transform:scaleY(.35)}}@keyframes wait-lines{to{background-position:center 4px}}
+@media(prefers-reduced-motion:reduce){#workspace-wait i{animation:none!important}#boot .loader{animation:none!important}}
+body.reduce #workspace-wait i{animation:none}

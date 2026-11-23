@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+public/qa*
+*.bundle
+*.log
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/src/main/assets/
+*.jks
+*.keystore
+.env.before*
+*.apk
+
+android/.voice-downloads/
+android/app/src/main/jniLibs/
+
+# Owner exports and local setup copies
+spectr-before-cloud-*.json
+spectr-backup-*.json
+.gitignore.before-*

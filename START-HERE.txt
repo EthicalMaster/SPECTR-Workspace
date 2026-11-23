@@ -1,0 +1,6 @@
+Personal Workspace | Original application by Taher Saifee
+
+Extract this folder on your own computer. Install Node.js 22.13 or newer.
+Open a terminal here, run npm ci, then npm start. Open the exact local address printed and enter the one-time setup code. Choose your own password and name. Local storage and Set up AI later work without provider accounts. Keep your .env, data directory and backups private.
+
+For guided terminal setup, run npm ci then npm run setup. Open setup/Getting-started.html for credentials and private storage. In a new dedicated Supabase project follow the guide and run setup/new-owner-cloud.sql once.

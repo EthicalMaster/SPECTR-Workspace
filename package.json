@@ -1,0 +1,25 @@
+{
+  "name": "spectr-workspace",
+  "version": "1.32.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "node --env-file-if-exists=.env scripts/start-workspace.mjs --terminal",
+    "dev": "node --env-file-if-exists=.env server.mjs",
+    "start": "node --env-file-if-exists=.env scripts/start-workspace.mjs",
+    "test": "node --test",
+    "check": "node --check server.mjs && node --check public/app.js && node --check public/ribbon.js && node --check public/motion.js && node --check public/components/ui/shader-metal.js && node --check src/chat-context.mjs && node --check public/modules.js && node --check public/collections.js && node --check src/collections.mjs && node --check src/migrations.mjs && node --check src/providers.mjs && node --check src/agent.mjs && node --check src/workspace-tools.mjs && node --check public/chat-stream.js && node --check src/personality.mjs && node --check src/research-tools.mjs && node --check src/task-tools.mjs && node --check public/markdown.js && node --check src/learning-research.mjs && node --check public/explore.js && node --check public/home.js && node --check public/tool-catalog.js && node --check public/career.js && node --check public/resume-model.js && node --check src/career.mjs && node --check src/resume-docx.mjs && node --check src/sandbox.mjs && node --check src/coding.mjs && node --check src/code-import.mjs && node --check public/coding.js && node --check public/code-model.js && node --check public/sandbox.js && node --check sandbox/runner.mjs && node --check public/attachments.js && node --check src/document-reader.mjs && node --check src/document-worker.mjs && node --check src/vision-reader.mjs && node --check src/specialists.mjs && node --check src/task-checkpoints.mjs && node --check public/games-hub.js && node --check public/mind-rooms.js && node --check public/uno-game.js && node --check public/uno-engine.js && node --check public/blackout-engine.js && node --check public/blackout.js && node --check public/duel-engine.js && node --check public/stickman-duel.js && node --check public/card-table-extras.js && node --check scripts/workspace-backup.mjs && node --check public/game-backup.js && node --check src/release-info.mjs && node --check src/cloud-storage.mjs && node --check src/cloud-workspace.mjs && node --check scripts/import-cloud.mjs",
+    "security:secrets": "node scripts/scan-secrets.mjs",
+    "cloud:check": "node --env-file-if-exists=.env scripts/check-cloud-storage.mjs",
+    "cloud:import": "node --env-file-if-exists=.env scripts/import-cloud.mjs"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "mammoth": "1.13.0",
+    "pdfjs-dist": "6.5.438"
+  }
+}

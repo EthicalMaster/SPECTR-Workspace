@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {releaseInfo} from '../src/release-info.mjs';
+test('release metadata matches package and does not imply unavailable deployment or APK',()=>{const info=releaseInfo();assert.equal(info.version,JSON.parse(readFileSync(new URL('../package.json',import.meta.url))).version);assert.equal(info.apkReady,false);assert.equal(info.hostingVerified,false);assert.equal(info.releaseSourceConfigured,false);assert.equal(info.updateMode,'manual');assert.ok(info.pending.length>0);});

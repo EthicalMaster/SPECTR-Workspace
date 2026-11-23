@@ -1,0 +1,12 @@
+import {careerGallery} from './career-gallery.js';
+export const RESUME_FIELDS={name:'Full name',contact:'Contact and links',headline:'Target role',summary:'Profile',experience:'Experience',projects:'Projects',education:'Education',skills:'Skills',achievements:'Achievements'};
+export const emptyResume=()=>Object.fromEntries(Object.keys(RESUME_FIELDS).map(k=>[k,'']));
+export function validResume(r){return !!r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).length===Object.keys(RESUME_FIELDS).length&&Object.keys(RESUME_FIELDS).every(k=>typeof r[k]==='string'&&r[k].length<=(['name','headline','contact'].includes(k)?500:6000));}
+export function validNamedDraft(d){return !!d&&/^[0-9a-f]{32}$/.test(d.id)&&typeof d.name==='string'&&d.name.trim().length>0&&d.name.length<=100&&validResume(d.resume)&&typeof d.job==='string'&&d.job.length<=12000&&['classic','compact','editorial'].includes(d.template)&&['experienced','intern','student'].includes(d.background)&&(d.profile===''||careerGallery.some(s=>s.id===d.profile));}
+export function validCareer(c){return c===undefined||!!c&&(c.drafts===undefined||Array.isArray(c.drafts)&&c.drafts.length<=100&&c.drafts.every(validNamedDraft)&&new Set(c.drafts.map(d=>d.id)).size===c.drafts.length)&&validResume(c.resume)&&typeof c.job==='string'&&c.job.length<=12000&&Array.isArray(c.versions)&&c.versions.length<=20&&c.versions.every(v=>!!v&&typeof v.at==='string'&&Number.isFinite(Date.parse(v.at))&&validResume(v.resume)&&typeof v.job==='string'&&v.job.length<=12000);}
+export function resumeChecks(r,job=''){
+ const checks=[['Identity',!!r.name.trim()&&!!r.contact.trim(),'Add your name and a contact method.'],['Direction',!!r.headline.trim(),'Name the role you are targeting.'],['Evidence',!!(r.experience.trim()||r.projects.trim()),'Include experience or projects as evidence.'],['Education',!!r.education.trim(),'Include your degree, institution and dates.'],['Skills',!!r.skills.trim(),'List skills you can demonstrate.']];
+ const words=[...new Set((job.toLowerCase().match(/[a-z][a-z0-9+#.-]{2,}/g)||[]).filter(w=>!new Set('the and for with this that you your will are our have from work team role can who all into about more such their skills experience required requirements job company'.split(' ')).has(w)))].slice(0,60);
+ const text=Object.values(r).join(' ').toLowerCase();
+ return {checks,matched:words.filter(w=>text.includes(w)),missing:words.filter(w=>!text.includes(w))};
+}

@@ -1,0 +1,3 @@
+import {readFileSync} from 'node:fs';
+export const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
+export function releaseInfo(){return {version,channel:'review',updateMode:'manual',apkReady:false,hostingVerified:false,notes:['Game-save export and recovery are available in Games.','Backend backup and restore commands are documented in the release checklist.','Production configuration and agent-permission regression checks are included.'],pending:['Full rollback drill and hosted-environment verification','Physical Android checks and final signed APK','Remaining game-content bundles'],releaseSourceConfigured:false};}

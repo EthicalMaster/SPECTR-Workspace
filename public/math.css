@@ -1,0 +1,11 @@
+/* Bundled KaTeX inherits the graphite text palette; wide equations scroll locally. */
+.math-block{max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;margin:20px 0;padding:12px 8px;border-radius:10px;scrollbar-width:thin}
+.math-block .katex-display{margin:0;text-align:left;min-width:max-content}
+.math-block .katex-display>.katex{display:inline-block;text-align:left}
+.math-block:focus-visible{outline:2px solid var(--text,#efefef);outline-offset:2px}
+.math-inline{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;font-size:1em}
+.math-inline .katex{font-size:1.08em}
+.math-block .katex{font-size:1.1em}
+.math-block .katex-error,.math-inline .katex-error{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+@media(max-width:640px){.math-block{margin:16px 0;padding:10px 4px}.math-block .katex{font-size:1em}}
+@media print{.math-block{overflow:visible;break-inside:avoid}}

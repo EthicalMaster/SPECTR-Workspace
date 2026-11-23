@@ -1,0 +1,6 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {budgetRequest,isSimpleGreeting} from '../src/request-budget.mjs';
+test('budget preserves current tool chain and does not mutate history',()=>{const m=[{role:'system',content:'instructions'},{role:'user',content:'x'.repeat(20000)},{role:'assistant',content:'old'},{role:'user',content:'search'},{role:'assistant',tool_calls:[{id:'a'}],content:''},{role:'tool',tool_call_id:'a',content:'result'}];const original=structuredClone(m),r=budgetRequest({requestBudget:2000,maxTokens:512},m,[]);assert.ok(r.removed);assert.deepEqual(m,original);assert.deepEqual(r.messages.slice(-3),m.slice(-3));assert.ok(r.input+r.maxTokens<=2000);});
+test('oversized current input fails explicitly',()=>assert.throws(()=>budgetRequest({requestBudget:1024},[{role:'user',content:'x'.repeat(20000)}],[]),/too large/));
+test('only standalone greetings omit tools',()=>{assert.ok(isSimpleGreeting([{role:'user',content:'Hello!'}]));for(const content of ['Hello, search the web','Find lessons','Thanks, save that'])assert.equal(isSimpleGreeting([{role:'user',content}]),false);assert.equal(isSimpleGreeting([{role:'user',content:'hello',images:['x']}]),false);});
