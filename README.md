@@ -1,33 +1,98 @@
-# SPECTR Workspace
+<div align="center">
 
-A personal workspace for projects, learning, coding, résumés and an optional AI assistant. Each installation has its own workspace password, data and provider configuration.
+<img src="docs/readme-assets/banner.svg" width="100%" alt="SPECTR WORKSPACE — Your projects, learning and tools in one place">
 
-## First run on a laptop
+# SPECTR WORKSPACE
 
-1. Install Node.js 22.13 or later. Download and extract the source, or clone this repository. Open a terminal in the directory containing package.json.
-2. Run the following commands, one at a time.
+**Your projects, learning and tools in one place**
 
-   ```sh
-   npm ci
-   npm run setup
-   ```
+![Status](https://img.shields.io/badge/status-v1.32.0%20%C2%B7%20owner--configurable%20source-8ed6e0?style=flat-square) [![GitHub Actions](https://github.com/EthicalMaster/SPECTR-Workspace/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EthicalMaster/SPECTR-Workspace/actions/workflows/verify.yml) [![Last commit](https://img.shields.io/github/last-commit/EthicalMaster/SPECTR-Workspace?style=flat-square)](https://github.com/EthicalMaster/SPECTR-Workspace/commits/main) [![License](https://img.shields.io/github/license/EthicalMaster/SPECTR-Workspace?style=flat-square)](LICENSE)
 
-3. Give your workspace a name and a password of at least 16 characters. Choose **local** storage and **skip** for AI to try the workspace with no accounts or API keys. Open the local address printed by the terminal and sign in. Keep the terminal running.
-4. For later sessions run `npm start` in the same directory. To use the browser setup wizard instead, run `npm start` on a fresh installation and enter the one-time code printed in your terminal.
+Node.js · JavaScript · Supabase · Docker · Android
 
-## Optional services
+</div>
 
-Open [the setup guide](setup/Getting-started.html) locally in your browser for detailed instructions.
+---
 
-- **AI**. Choose your own Groq, Cloudflare Workers AI or locally installed Ollama model. Provider accounts and quotas belong to each owner.
-- **Cloud storage**. Use your own dedicated Supabase project and confirmed Auth user. Create the private bucket and follow the SQL instructions in the guide. The project database password, Auth user's password and SPECTR workspace password serve different purposes.
-- **Sandbox**. On Windows start Docker Desktop with Linux containers and run `Setup-Sandbox.cmd`. Ordinary workspace features can run without Docker.
-- **Android**. The repository includes Android source and a manually triggered debug APK workflow. Connecting a phone independently of the laptop requires a separately hosted workspace. Each owner supplies their own server address.
+## Overview
 
-## Before updating or sharing
+An owner-configurable personal workspace for projects, learning, coding, résumés and an optional AI assistant. Every installation uses its own password, storage and provider settings; the public repository is not a shared account.
 
-Keep your existing installation and its backups private. Back up the workspace before replacing code. Publish reviewed source files only. Keep credentials, data directories, chat exports and personal documents out of Git.
+## Capabilities
 
-Run `npm run check` and `npm test` to verify the source. A public source repository does not provision hosting or copy your private workspace to another installation.
+| Area | Details |
+|---|---|
+| **Personal organization** | Project, learning, knowledge and career workspaces. |
+| **AI and documents** | Configurable providers, chat, document readers and specialist tools. |
+| **Developer workflows** | Code import, optional isolated sandbox, task checkpoints and tools. |
+| **Optional cloud storage** | Dedicated Supabase project with private storage and owner authorization. |
+| **Android** | Companion source and manually triggered debug APK workflow. |
 
-Created by Taher Saifee. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD-PARTY-NOTICES.md).
+## Architecture
+
+```mermaid
+flowchart TD
+  A[Owner setup wizard] --> B[Workspace server]
+  B --> C[Local workspace]
+  B -. Optional .-> D[Private Supabase storage]
+  B --> E[Assistant tools]
+  E -. Configured .-> F[Groq Cloudflare or Ollama]
+  E -. Optional .-> G[Docker sandbox]
+  H[Android companion] --> B
+```
+
+*Conceptual flow, not a screenshot, performance graph or proof of live integration.*
+
+## Quick start and verification
+
+Node.js 22.13+ and Git.
+
+```powershell
+git clone https://github.com/EthicalMaster/SPECTR-Workspace.git
+cd SPECTR-Workspace
+npm ci
+npm run setup
+```
+Choose a unique workspace password (at least 16 characters), local storage and skip AI for an account-free initial setup. Use the printed local URL. Later run `npm start`; on a fresh install the browser wizard can use a one-time terminal code. Optional cloud and sandbox steps are in the [setup guide](setup/Getting-started.html). Run `npm run check`, `npm test` and `npm run security:secrets`.
+
+## Repository map
+
+| Path | Responsibility |
+|---|---|
+| `setup/` | Setup guide, owner configuration and SQL |
+| `server.mjs` | Workspace API server |
+| `src/` | Providers, workspace and tool modules |
+| `public/` | Browser interface |
+| `android/` | Companion app source |
+| `tests/` | Source and integration checks |
+
+## Boundaries and release notes
+
+- Public source does not provision a server or copy anyone’s private workspace.
+- Remote use requires separately secured hosting; Android debug builds are not signed production releases.
+- Back up before upgrades and keep private data, exports and credentials outside Git.
+
+## Documentation
+
+- [Getting started](setup/Getting-started.html)
+- [Notice](NOTICE)
+- [Third-party notices](THIRD-PARTY-NOTICES.md)
+
+## Repository activity
+
+[Commit history](https://github.com/EthicalMaster/SPECTR-Workspace/commits/main) · [Pulse / activity graph](https://github.com/EthicalMaster/SPECTR-Workspace/pulse) · [Issues](https://github.com/EthicalMaster/SPECTR-Workspace/issues)
+
+## License
+
+See the repository’s [license file](LICENSE) for the applicable terms.
+
+<details>
+<summary>Previous README and documentation provenance</summary>
+
+[Original README at the reviewed revision](https://github.com/EthicalMaster/SPECTR-Workspace/blob/a1cabd59cd3c6294008ae926b0f9bdd643c52d55/README.md). The previous file remains in Git history, including detailed historical commands and release notes. This overview reflects the inspected default branch, not unpublished local work.
+
+</details>
+
+---
+
+<div align="center"><sub>ETHICALMASTER · DOCUMENTATION SERIES / 10</sub></div>
